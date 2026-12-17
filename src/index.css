@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-bg-main: #100D19;
+  --color-bg-sidebar: #171222;
+  --color-bg-panel: #20192E;
+  --color-bg-card: #2B2140;
+  --color-violet-primary: #9255E9;
+  --color-lavender: #B995F5;
+  --color-magenta: #D85BBD;
+  --color-cyan-accent: #55D6E5;
+  --color-success-accent: #42D6A0;
+  --color-text-main: #F8F5FF;
+  --color-text-secondary: #B9ADC9;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #100D19;
+    color: #F8F5FF;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Custom glassmorphism surfaces inspired by Watermelon UI */
+.glass-panel {
+  background: linear-gradient(155deg, rgba(32, 25, 46, 0.84) 0%, rgba(23, 18, 34, 0.92) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(185, 149, 245, 0.14);
+  box-shadow:
+    0 18px 44px -18px rgba(4, 2, 10, 0.78),
+    inset 0 1px 0 0 rgba(248, 245, 255, 0.06);
+}
+
+.glass-card {
+  background: linear-gradient(160deg, rgba(43, 33, 64, 0.78) 0%, rgba(32, 25, 46, 0.88) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(185, 149, 245, 0.16);
+  box-shadow:
+    0 12px 32px -14px rgba(5, 3, 12, 0.72),
+    inset 0 1px 0 0 rgba(248, 245, 255, 0.07);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.glass-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: rgba(146, 85, 233, 0.45);
+  box-shadow:
+    0 20px 42px -16px rgba(146, 85, 233, 0.28),
+    0 0 0 1px rgba(185, 149, 245, 0.16),
+    inset 0 1px 0 0 rgba(248, 245, 255, 0.1);
+}
+
+/* Subtle ambient command-center aura */
+@keyframes auraShift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(2%, -2%, 0) scale(1.06);
+    opacity: 0.62;
+  }
+}
+
+.ambient-orb {
+  animation: auraShift 18s ease-in-out infinite;
+}
+
+/* Shimmer skeleton */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(43, 33, 64, 0.55) 25%,
+    rgba(146, 85, 233, 0.22) 50%,
+    rgba(43, 33, 64, 0.55) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.7s infinite linear;
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(16, 13, 25, 0.6);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(146, 85, 233, 0.34);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(185, 149, 245, 0.54);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-orb,
+  .skeleton-shimmer {
+    animation: none !important;
+  }
+
+  .glass-card,
+  .glass-card-hover:hover {
+    transition: none !important;
+    transform: none !important;
+  }
+}
