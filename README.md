@@ -34,17 +34,6 @@ Grounding rules enforced in code (`server/services/groqService.ts`):
 - If Hindsight returns **no** history, confidence is capped at 60% and the explanation says so.
 - The model output must pass a Zod schema; one corrective retry is attempted, then the request fails honestly.
 
-## Demo data vs. real memory vs. disconnected
-
-| State | What you see |
-|---|---|
-| Hindsight connected | Memory Explorer shows **only real stored memories** (badge "Hindsight Live"). An empty bank shows an empty state, not fake records. |
-| Hindsight not configured / unreachable | Explorer shows the 12 clearly labeled **Sample Memory** records; confirming an incident is labeled as *not saved*. |
-| Groq missing/invalid key | Investigate falls back to a clearly labeled **Demo** diagnosis. |
-
-Connection status comes from real backend checks: Hindsight `getVersion`, and Groq `models.list` (a key that is merely *present* is not reported as connected). Real Hindsight memories do not display a confidence % or recall count, because Hindsight does not provide them; they show "Engineer-confirmed".
-
-The 19 synthetic incidents are a static seed for the dashboards. They are **not** written to Hindsight.
 
 ## Setup
 
